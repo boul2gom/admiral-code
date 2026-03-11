@@ -1,0 +1,29 @@
+[tool.poetry]
+name = "admiral-code"
+version = "0.1.0"
+description = "Stratégie de bataille navale avec codes correcteurs"
+authors = ["boul2gom <contact@boul2gom.com>"]
+readme = "README.md"
+packages = [{include = "admiral_code", from = "src"}]
+
+[tool.poetry.dependencies]
+python = "^3.14"
+rich = "^14.1.0"
+numpy = "^2.3.3"
+
+[tool.poetry.scripts]
+admiral-code = "admiral_code.main:main"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.black]
+line-length = 88
+target-version = ['py314']
+
+[tool.mypy]
+python_version = "3.14"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
