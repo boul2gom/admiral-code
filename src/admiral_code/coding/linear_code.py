@@ -31,10 +31,10 @@ class LinearCode:
         assert matrice_g and matrice_g[0], "La matrice G ne peut pas être vide"
 
         self._G = matrice_g
-        self._n = len(matrice_g)    # n = nombre de lignes = longueur du codeword
-        self._k = len(matrice_g[0]) # k = nombre de colonnes = longueur du message
-        self._H = matrice_h         # None si H doit être calculée à la demande
-        self._d = None              # None jusqu'au premier appel de distance_minimale
+        self._n = len(matrice_g)  # n = nombre de lignes = longueur du codeword
+        self._k = len(matrice_g[0])  # k = nombre de colonnes = longueur du message
+        self._H = matrice_h  # None si H doit être calculée à la demande
+        self._d = None  # None jusqu'au premier appel de distance_minimale
 
     @property
     def n(self) -> int:
@@ -88,9 +88,7 @@ class LinearCode:
 
         Précondition : len(mot) == n.
         """
-        assert len(mot) == self._n, (
-            f"Mot de longueur {len(mot)}, attendu n={self._n}"
-        )
+        assert len(mot) == self._n, f"Mot de longueur {len(mot)}, attendu n={self._n}"
 
         syndrome = multiplier_mat_vecteur(self.H, mot)  # s = H × mot
         for bit in syndrome:
@@ -129,7 +127,7 @@ class LinearCode:
         """
         mots = []
 
-        for i in range(2 ** self._k):  # i parcourt tous les messages possibles (0..2^k-1)
+        for i in range(2**self._k):  # i parcourt tous les messages possibles (0..2^k-1)
             message = [0] * self._k
             for j in range(self._k):
                 # (i >> j) décale i de j positions vers la droite → amène le j-ième bit en position 0
@@ -153,7 +151,9 @@ class LinearCode:
         Résultat mis en cache après le premier calcul.
         """
         if self._d is None:
-            min_poids = self._n + 1  # Borne supérieure initiale : aucun mot ne peut avoir un poids > n
+            min_poids = (
+                self._n + 1
+            )  # Borne supérieure initiale : aucun mot ne peut avoir un poids > n
 
             for mot in self.tous_mots_code():
                 poids = poids_vecteur(mot)
@@ -178,13 +178,17 @@ class LinearCode:
         Si G n'est pas en forme systématique, fournir H explicitement au constructeur.
         """
         n_k = self._n - self._k
-        matrice_p = self._G[self._k:]  # Lignes k..n-1 de G = matrice de parité P (taille (n-k)×k)
+        matrice_p = self._G[
+            self._k :
+        ]  # Lignes k..n-1 de G = matrice de parité P (taille (n-k)×k)
         matrice_h = []
 
         for i in range(n_k):
             identite = [0] * n_k
             identite[i] = 1  # i-ème ligne de I_{n-k} : un 1 à la position i
-            matrice_h.append(list(matrice_p[i]) + identite)  # Ligne de H = [ligne P | ligne identité]
+            matrice_h.append(
+                list(matrice_p[i]) + identite
+            )  # Ligne de H = [ligne P | ligne identité]
         return matrice_h
 
     def __str__(self) -> str:

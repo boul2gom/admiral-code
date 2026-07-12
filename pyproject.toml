@@ -9,18 +9,22 @@ packages = [{include = "admiral_code", from = "src"}]
 [tool.poetry.dependencies]
 python = "^3.14"
 rich = "^14.1.0"
-numpy = "^2.3.3"
+matplotlib = "^3.10.0"
 
-[tool.poetry.scripts]
-admiral-code = "admiral_code.main:main"
+[tool.poetry.group.dev.dependencies]
+pytest = "^9.0"
+ruff = "^0.11"
 
 [build-system]
 requires = ["poetry-core"]
 build-backend = "poetry.core.masonry.api"
 
-[tool.black]
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
 line-length = 88
-target-version = ['py314']
+target-version = "py314"
 
 [tool.mypy]
 python_version = "3.14"

@@ -1,4 +1,4 @@
-from .field import multiplier_mat_vecteur, additionner_f2
+from .field import multiplier_mat_vecteur, add_f2
 from .linear_code import LinearCode
 
 
@@ -24,7 +24,7 @@ def construire_H(m: int) -> list[list[int]]:
     Précondition : m ≥ 1.
     """
     assert m >= 1, f"m doit être ≥ 1, reçu {m}"
-    n = 2 ** m - 1
+    n = 2**m - 1
     matrice_h = []
 
     for r in range(m):
@@ -55,11 +55,9 @@ def construire_G(m: int) -> list[list[int]]:
         G[i][d_idx] = H[r][data_positions[d_idx] - 1]
       c'est-à-dire le r-ième bit de parité est le XOR des données d_idx
       dont la position data_positions[d_idx] a son bit r à 1 dans H.
-
-    Précondition : m ≥ 2 (Ham(1) est trivial).
     """
     assert m >= 2, f"m doit être ≥ 2, reçu {m}"
-    n = 2 ** m - 1
+    n = 2**m - 1
     k = n - m
 
     matrice_h = construire_H(m)
@@ -105,7 +103,7 @@ def decoder(m: int, recu: list[int]) -> tuple[bool, int, list[int]]:
             pos = Σ s[r] × 2^(m-1-r)   pour r = 0..m-1
             Équivalent à lire les bits de s de MSB → LSB.
       3. Si pos = 0 : aucune erreur détectée, r est un mot de code valide
-      4. Si pos ≠ 0 : pos est la position de l'erreur (1-indexed) 
+      4. Si pos ≠ 0 : pos est la position de l'erreur (1-indexed)
             Flipper le bit pos-1 (0-indexed) : r[pos-1] ⊕ 1
 
     Propriété fondamentale : pour une erreur unique en position j,
@@ -119,7 +117,7 @@ def decoder(m: int, recu: list[int]) -> tuple[bool, int, list[int]]:
 
     Précondition : len(r) == 2^m - 1.
     """
-    n = 2 ** m - 1
+    n = 2**m - 1
     assert len(recu) == n, f"Mot reçu de longueur {len(recu)}, attendu n={n}"
 
     matrice_h = construire_H(m)
@@ -135,7 +133,9 @@ def decoder(m: int, recu: list[int]) -> tuple[bool, int, list[int]]:
         return False, 0, list(recu)
 
     corrected = list(recu)
-    corrected[pos - 1] = additionner_f2(corrected[pos - 1], 1)  # Flip : ⊕ 1 (addition de 1 en F₂)
+    corrected[pos - 1] = add_f2(
+        corrected[pos - 1], 1
+    )  # Flip : ⊕ 1 (addition de 1 en F₂)
     return True, pos, corrected
 
 
@@ -151,11 +151,9 @@ def extraire_donnees(m: int, codeword: list[int]) -> list[int]:
 
     Précondition : len(codeword) == 2^m - 1.
     """
-    n = 2 ** m - 1
-    assert len(codeword) == n, (
-        f"Mot de code de longueur {len(codeword)}, attendu n={n}"
-    )
-    
+    n = 2**m - 1
+    assert len(codeword) == n, f"Mot de code de longueur {len(codeword)}, attendu n={n}"
+
     # j & (j-1) != 0 : filtre les non-puissances-de-2 (positions de données)
     return [codeword[j - 1] for j in range(1, n + 1) if (j & (j - 1)) != 0]
 

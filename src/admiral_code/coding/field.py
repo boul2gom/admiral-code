@@ -1,4 +1,4 @@
-def additionner_f2(bit_a: int, bit_b: int) -> int:
+def add_f2(bit_a: int, bit_b: int) -> int:
     """
     Addition dans le corps fini F₂ = {0, 1}.
 
@@ -11,7 +11,7 @@ def additionner_f2(bit_a: int, bit_b: int) -> int:
     return bit_a ^ bit_b  # XOR : vaut 1 ⟺ les deux bits diffèrent
 
 
-def multiplier_f2(bit_a: int, bit_b: int) -> int:
+def mult_f2(bit_a: int, bit_b: int) -> int:
     """
     Multiplication dans le corps fini F₂ = {0, 1}.
 
@@ -46,7 +46,9 @@ def additionner_vecteurs(vecteur_a: list[int], vecteur_b: list[int]) -> list[int
     result = [0] * n
 
     for i in range(n):
-        result[i] = additionner_f2(vecteur_a[i], vecteur_b[i])  # ⊕ composante par composante
+        result[i] = add_f2(
+            vecteur_a[i], vecteur_b[i]
+        )  # ⊕ composante par composante
 
     return result
 
@@ -119,13 +121,15 @@ def multiplier_mat_vecteur(matrice: list[list[int]], vecteur: list[int]) -> list
         dot = 0  # Produit scalaire de la ligne i avec vecteur, dans F₂
         for j in range(n):
             # dot += M[i][j] × v[j] mod 2
-            dot = additionner_f2(dot, multiplier_f2(matrice[i][j], vecteur[j]))
+            dot = add_f2(dot, mult_f2(matrice[i][j], vecteur[j]))
         result[i] = dot
 
     return result
 
 
-def multiplier_matrices(matrice_a: list[list[int]], matrice_b: list[list[int]]) -> list[list[int]]:
+def multiplier_matrices(
+    matrice_a: list[list[int]], matrice_b: list[list[int]]
+) -> list[list[int]]:
     """
     Produit matrice-matrice dans F₂.
 
@@ -151,8 +155,8 @@ def multiplier_matrices(matrice_a: list[list[int]], matrice_b: list[list[int]]) 
         for j in range(q):
             dot = 0  # Produit scalaire ligne i de A avec colonne j de B, dans F₂
             for k in range(n):
-                product = multiplier_f2(matrice_a[i][k], matrice_b[k][j])
-                dot = additionner_f2(dot, product)  # Addition mod 2
+                product = mult_f2(matrice_a[i][k], matrice_b[k][j])
+                dot = add_f2(dot, product)  # Addition mod 2
             result[i][j] = dot
 
     return result
